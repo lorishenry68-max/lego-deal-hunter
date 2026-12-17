@@ -8,7 +8,7 @@ CLIENT_ID = os.environ["EBAY_CLIENT_ID"]
 CLIENT_SECRET = os.environ["EBAY_CLIENT_SECRET"]
 GH_TOKEN = os.environ["GH_TOKEN"]
 REPOSITORY = os.environ["GITHUB_REPOSITORY"]
-
+NTFY_TOPIC = os.environ["NTFY_TOPIC"]
 API_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
 MEMORY_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/seen_ids.json"
 
@@ -89,7 +89,14 @@ def search_lego(token, keyword):
     response.raise_for_status()
     return response.json().get("itemSummaries", [])
 
-
+def send_notification(title, message):
+    response = requests.post(
+        f"https://ntfy.sh/{NTFY_TOPIC}",
+        data=message.encode("utf-8"),
+        headers={"Title": title},
+        timeout=30
+    )
+    response.raise_for_status()
 def main():
     token = get_token()
     seen_ids, memory_sha = load_memory()
