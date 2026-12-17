@@ -137,7 +137,9 @@ def main():
         print(item.get("title", "Sans titre"))
         print("Prix :", price.get("value", "?"), price.get("currency", ""))
         print("Lien :", item.get("itemWebUrl", "Indisponible"))
-
-
+        send_notification(
+            "Nouvelle annonce LEGO",
+            f"{item.get('title', 'Sans titre')}\nPrix : {price.get('value', '?')} €\n{item.get('itemWebUrl', '')}"
+        )
 if __name__ == "__main__":
     main()
