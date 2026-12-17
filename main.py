@@ -102,7 +102,8 @@ def main():
     seen_ids, memory_sha = load_memory()
     seen = set(seen_ids)
 
-    keywords = load_keywords()
+    search_term = os.environ.get("SEARCH_TERM", "").strip()
+    keywords = [search_term] if search_term else load_keywords()
     new_listings = {}
 
     print(f"Recherche de {len(keywords)} mots-clés...")
