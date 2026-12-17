@@ -1,13 +1,16 @@
 
 import os
 import base64
+import json
 import requests
 
 CLIENT_ID = os.environ["EBAY_CLIENT_ID"]
 CLIENT_SECRET = os.environ["EBAY_CLIENT_SECRET"]
+GH_TOKEN = os.environ["GH_TOKEN"]
+REPOSITORY = os.environ["GITHUB_REPOSITORY"]
 
 API_URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
-
+MEMORY_URL = f"https://api.github.com/repos/{REPOSITORY}/contents/seen_ids.json"
 
 def get_token():
     credentials = f"{CLIENT_ID}:{CLIENT_SECRET}"
@@ -29,13 +32,44 @@ def get_token():
     return response.json()["access_token"]
 
 
+def load_memory():
+    headers = {"Authorization": f"Bearer {GH_TOKEN}"}
+    response = requests.get(MEMORY_URL, headers=headers, timeout=30)
+
+    response.raise_for_status()
+    data = response.json()
+
+    content = base64.b64decode(data["content"]).decode("utf-8")
+    return json.loads(content), data["sha"]
+
+
+def save_memory(seen_ids, sha):
+    headers = {
+        "Authorization": f"Bearer {GH_TOKEN}",
+        "Accept": "application/vnd.github+json"
+    }
+
+    content = json.dumps(seen_ids[-5000:], indent=2)
+    encoded = base64.b64encode(content.encode()).decode()
+
+    payload = {
+        "message": "Mise a jour de la memoire LEGO DEAL HUNTER",
+        "content": encoded,
+        "sha": sha
+    }
+
+    response = requests.put(
+        MEMORY_URL,
+        headers=headers,
+        json=payload,
+        timeout=30
+    )
+    response.raise_for_status()
+
+
 def load_keywords():
     with open("keywords.txt", "r", encoding="utf-8") as file:
-        return [
-            line.strip()
-            for line in file
-            if line.strip()
-        ]
+        return [line.strip() for line in file if line.strip()]
 
 
 def search_lego(token, keyword):
@@ -58,8 +92,11 @@ def search_lego(token, keyword):
 
 def main():
     token = get_token()
+    seen_ids, memory_sha = load_memory()
+    seen = set(seen_ids)
+
     keywords = load_keywords()
-    found = {}
+    new_listings = {}
 
     print(f"Recherche de {len(keywords)} mots-clés...")
 
@@ -72,29 +109,28 @@ def main():
             for item in listings:
                 item_id = item.get("itemId")
 
-                if item_id:
-                    found[item_id] = item
+                if item_id and item_id not in seen:
+                    new_listings[item_id] = item
 
             print(f"{len(listings)} annonces trouvées")
 
         except requests.RequestException as error:
             print(f"Erreur pour {keyword} : {error}")
 
-    print("\n========== RESULTATS ==========")
-    print(f"Annonces uniques trouvées : {len(found)}")
+    updated_ids = list(seen | set(new_listings.keys()))
+    save_memory(updated_ids, memory_sha)
 
-    for item in found.values():
+    print("\n========== NOUVELLES ANNONCES ==========")
+    print(f"Nouvelles annonces : {len(new_listings)}")
+
+    for item in new_listings.values():
         price = item.get("price", {})
+
         print("\n----------------------------")
         print(item.get("title", "Sans titre"))
-        print(
-            "Prix :",
-            price.get("value", "?"),
-            price.get("currency", "")
-        )
+        print("Prix :", price.get("value", "?"), price.get("currency", ""))
         print("Lien :", item.get("itemWebUrl", "Indisponible"))
 
 
 if __name__ == "__main__":
     main()
-
