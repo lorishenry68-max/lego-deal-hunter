@@ -123,7 +123,7 @@ def main():
 
             print(f"{len(listings)} annonces trouvées")
 
-                except requests.RequestException as error:
+        except requests.RequestException as error:
             erreurs += 1
             print(f"Erreur pour {keyword} : {error}")
 
