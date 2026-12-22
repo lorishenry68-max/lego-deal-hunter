@@ -127,7 +127,7 @@ def send_notification(title, message):
         print("Notification envoyée avec succès.")
 
     except requests.exceptions.RequestException as e:
-        print("Notification non envoyée :", e)
+        print("ERREUR NTFY :", repr(e))
         print("Le programme continue sans notification.")
 
         if response.status_code == 429:
