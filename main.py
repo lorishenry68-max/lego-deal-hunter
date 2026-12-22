@@ -32,7 +32,8 @@ def get_token():
         print("ERREUR EBAY :", response.status_code)
         print("DETAILS :", response.text)
     response.raise_for_status()
-
+    return response.json()["access_token"]
+    
 def load_memory():
     headers = {"Authorization": f"Bearer {GH_TOKEN}"}
     response = requests.get(MEMORY_URL, headers=headers, timeout=30)
