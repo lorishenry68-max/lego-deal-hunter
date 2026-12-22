@@ -123,6 +123,11 @@ def send_notification(title, message):
             headers={"Title": title},
             timeout=15
         )
+
+        if response.status_code == 429:
+            print("NTFY : limite de notifications atteinte.")
+            return
+
         response.raise_for_status()
         print("Notification envoyée avec succès.")
 
@@ -130,17 +135,8 @@ def send_notification(title, message):
         print("ERREUR NTFY :", repr(e))
         print("Le programme continue sans notification.")
 
-        if response.status_code == 429:
-            print("NTFY : limite de notifications atteinte. Envoi ignoré.")
-            return
 
-        response.raise_for_status()
-        print("Notification envoyée.")
-
-    except requests.RequestException as e:
-        print("Erreur notification :", e)
-
-    response.raise_for_status()
+def main():
 def main():
     token = get_token()
     seen_ids, memory_sha = load_memory()
