@@ -121,8 +121,14 @@ def send_notification(title, message):
             f"https://ntfy.sh/{NTFY_TOPIC}",
             data=message.encode("utf-8"),
             headers={"Title": title},
-            timeout=30
+            timeout=15
         )
+        response.raise_for_status()
+        print("Notification envoyée avec succès.")
+
+    except requests.exceptions.RequestException as e:
+        print("Notification non envoyée :", e)
+        print("Le programme continue sans notification.")
 
         if response.status_code == 429:
             print("NTFY : limite de notifications atteinte. Envoi ignoré.")
