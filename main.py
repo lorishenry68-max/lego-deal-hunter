@@ -175,7 +175,7 @@ def main():
 
     print("\n========== NOUVELLES ANNONCES ==========")
     print(f"Nouvelles annonces : {len(new_listings)}")
-
+   
     for item in new_listings.values():
         price = item.get("price", {})
 
