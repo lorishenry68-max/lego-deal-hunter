@@ -28,9 +28,10 @@ def get_token():
         },
         timeout=30
     )
+    if response.status_code != 200:
+    print("ERREUR EBAY :", response.status_code)
+    print("DETAILS :", response.text)
     response.raise_for_status()
-    return response.json()["access_token"]
-
 
 def load_memory():
     headers = {"Authorization": f"Bearer {GH_TOKEN}"}
