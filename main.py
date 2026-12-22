@@ -74,6 +74,7 @@ def load_keywords():
         return [line.strip() for line in file if line.strip()]
 
 
+
 def search_lego(token, keyword):
     response = requests.get(
         API_URL,
@@ -83,8 +84,9 @@ def search_lego(token, keyword):
         },
         params={
             "q": keyword,
-            "limit": 20,
-            "sort": "newlyListed"
+            "limit": 50,
+            "sort": "newlyListed",
+            "category_ids": "19006"
         },
         timeout=30
     )
@@ -94,15 +96,44 @@ def search_lego(token, keyword):
         print("DETAILS :", response.text)
 
     response.raise_for_status()
-    return response.json().get("itemSummaries", [])
+    annonces = response.json().get("itemSummaries", [])
+
+    exclusions = [
+        "livre", "book", "dvd", "blu-ray", "vinyl",
+        "vinyle", "cd", "playstation", "xbox",
+        "nintendo", "jeu vidéo", "video game"
+    ]
+
+    annonces_filtrees = []
+
+    for annonce in annonces:
+        titre = annonce.get("title", "").lower()
+
+        if not any(mot in titre for mot in exclusions):
+            annonces_filtrees.append(annonce)
+
+    return annonces_filtrees
+
 
 def send_notification(title, message):
-    response = requests.post(
-        f"https://ntfy.sh/{NTFY_TOPIC}",
-        data=message.encode("utf-8"),
-        headers={"Title": title},
-        timeout=30
-    )
+    try:
+        response = requests.post(
+            f"https://ntfy.sh/{NTFY_TOPIC}",
+            data=message.encode("utf-8"),
+            headers={"Title": title},
+            timeout=30
+        )
+
+        if response.status_code == 429:
+            print("NTFY : limite de notifications atteinte. Envoi ignoré.")
+            return
+
+        response.raise_for_status()
+        print("Notification envoyée.")
+
+    except requests.RequestException as e:
+        print("Erreur notification :", e)
+
     response.raise_for_status()
 def main():
     token = get_token()
