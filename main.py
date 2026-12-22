@@ -87,9 +87,11 @@ def search_lego(token, keyword):
         },
         timeout=30
     )
-    response.raise_for_status()
-    return response.json().get("itemSummaries", [])
+    if response.status_code != 200:
+    print("ERREUR RECHERCHE EBAY :", response.status_code)
+    print("DETAILS :", response.text)
 
+response.raise_for_status()
 def send_notification(title, message):
     response = requests.post(
         f"https://ntfy.sh/{NTFY_TOPIC}",
