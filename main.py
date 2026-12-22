@@ -107,7 +107,8 @@ def main():
     new_listings = {}
 
     print(f"Recherche de {len(keywords)} mots-clés...")
-
+   
+    erreurs = 0
     for keyword in keywords:
         print(f"\nRecherche : {keyword}")
 
@@ -122,8 +123,12 @@ def main():
 
             print(f"{len(listings)} annonces trouvées")
 
-        except requests.RequestException as error:
+                except requests.RequestException as error:
+            erreurs += 1
             print(f"Erreur pour {keyword} : {error}")
+
+    if erreurs == len(keywords):
+        raise RuntimeError("Toutes les recherches eBay ont échoué. Mémoire non modifiée.")
 
     updated_ids = list(seen | set(new_listings.keys()))
     save_memory(updated_ids, memory_sha)
