@@ -137,7 +137,6 @@ def send_notification(title, message):
 
 
 def main():
-def main():
     token = get_token()
     seen_ids, memory_sha = load_memory()
     seen = set(seen_ids)
