@@ -197,7 +197,8 @@ def main():
 
     print("\n========== NOUVELLES ANNONCES ==========")
     print(f"Nouvelles annonces : {len(new_listings)}")
-   
+
+    envoyer_au_site(list(new_listings.values()))
     for item in new_listings.values():
         price = item.get("price", {})
 
