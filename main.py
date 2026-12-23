@@ -135,6 +135,29 @@ def send_notification(title, message):
         print("ERREUR NTFY :", repr(e))
         print("Le programme continue sans notification.")
 
+def envoyer_au_site(annonces):
+    url = os.getenv("GOOGLE_APPS_SCRIPT_URL")
+    secret = os.getenv("LEGO_WEBHOOK_SECRET")
+
+    if not url or not secret:
+        print("Configuration du site manquante.")
+        return
+
+    try:
+        response = requests.post(
+            url,
+            json={
+                "secret": secret,
+                "annonces": annonces
+            },
+            timeout=30
+        )
+
+        response.raise_for_status()
+        print("Réponse du site :", response.text)
+
+    except requests.exceptions.RequestException as e:
+        print("Erreur d'envoi au site :", repr(e))
 
 def main():
     token = get_token()
