@@ -42,3 +42,5 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SEARCH_TERM: ${{ inputs.recherche }}
+          GOOGLE_APPS_SCRIPT_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_URL }}
+          LEGO_WEBHOOK_SECRET: ${{ secrets.LEGO_WEBHOOK_SECRET }}
