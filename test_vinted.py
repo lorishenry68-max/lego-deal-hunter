@@ -1,4 +1,5 @@
 import requests
+import re
 
 url = "https://www.vinted.fr/catalog?search_text=lego%20speed%20champion&order=newest_first"
 
@@ -10,7 +11,14 @@ response = requests.get(
 
 html = response.text
 
-print("CODE HTTP :", response.status_code)
-print("CONTIENT LEGO :", "lego" in html.lower())
-print("CONTIENT SPEED CHAMPIONS :", "speed champion" in html.lower())
-print("CONTIENT /items/ :", "/items/" in html)
+liens = re.findall(
+    r'https://www\.vinted\.fr/items/\d+[^"\\]*',
+    html
+)
+
+liens = list(dict.fromkeys(liens))
+
+print("NOMBRE DE LIENS TROUVÉS :", len(liens))
+
+for lien in liens[:10]:
+    print("ANNONCE :", lien)
