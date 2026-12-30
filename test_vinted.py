@@ -1,5 +1,6 @@
 import requests
-import re
+from bs4 import BeautifulSoup
+from urllib.parse import urljoin
 
 url = "https://www.vinted.fr/catalog?search_text=lego%20speed%20champion&order=newest_first"
 
@@ -9,12 +10,28 @@ response = requests.get(
     timeout=20
 )
 
-html = response.text
+soup = BeautifulSoup(response.text, "html.parser")
 
-position = html.find("/items/")
+annonces = []
 
-if position != -1:
-    print("EXTRAIT HTML AUTOUR DE LA PREMIÈRE ANNONCE :")
-    print(html[position-1000:position+1500])
-else:
-    print("Aucune annonce trouvée.")
+for bloc in soup.select('[data-testid="grid-item"]'):
+    lien = bloc.select_one('a[data-testid$="--overlay-link"]')
+    image = bloc.select_one("img")
+
+    if not lien or not image:
+        continue
+
+    titre = image.get("alt", "")
+    url_annonce = urljoin("https://www.vinted.fr", lien.get("href", ""))
+
+    annonces.append({
+        "titre": titre,
+        "lien": url_annonce
+    })
+
+print("ANNONCES EXTRAITES :", len(annonces))
+
+for annonce in annonces[:10]:
+    print("--------------------")
+    print("TITRE :", annonce["titre"])
+    print("LIEN :", annonce["lien"])
