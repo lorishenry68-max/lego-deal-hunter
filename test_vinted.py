@@ -11,13 +11,10 @@ response = requests.get(
 
 html = response.text
 
-print("PRIX EN EUROS TROUVÉS :")
+position = html.find("/items/")
 
-prix = re.findall(r'\d+(?:[,.]\d{1,2})?\s?€', html)
-
-prix = list(dict.fromkeys(prix))
-
-for p in prix[:30]:
-    print(p)
-
-print("NOMBRE DE PRIX :", len(prix))
+if position != -1:
+    print("EXTRAIT HTML AUTOUR DE LA PREMIÈRE ANNONCE :")
+    print(html[position-1000:position+1500])
+else:
+    print("Aucune annonce trouvée.")
