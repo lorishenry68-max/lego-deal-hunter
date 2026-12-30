@@ -1,4 +1,5 @@
 import requests
+import re
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 
@@ -24,7 +25,6 @@ for bloc in soup.select('[data-testid="grid-item"]'):
     titre = image.get("alt", "")
     url_annonce = urljoin("https://www.vinted.fr", lien.get("href", ""))
 
-   import re
 
 prix = re.findall(r'\d+[,.]\d{2}\s?€', titre)
 
