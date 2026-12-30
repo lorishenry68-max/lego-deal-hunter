@@ -16,8 +16,9 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Installer requests
-        run: pip install requests
+      
+      - name: Installer les bibliothèques
+        run: pip install requests beautifulsoup4
 
       - name: Tester Vinted
         run: python test_vinted.py
