@@ -25,19 +25,18 @@ for bloc in soup.select('[data-testid="grid-item"]'):
     titre = image.get("alt", "")
     url_annonce = urljoin("https://www.vinted.fr", lien.get("href", ""))
 
+    prix = re.findall(r'\d+[,.]\d{2}\s?€', titre)
 
-prix = re.findall(r'\d+[,.]\d{2}\s?€', titre)
-
-annonces.append({
-    "titre": titre,
-    "prix": prix[0] if prix else None,
-    "lien": url_annonce
-})
+    annonces.append({
+        "titre": titre,
+        "prix": prix[0] if prix else None,
+        "lien": url_annonce
+    })
 
 print("ANNONCES EXTRAITES :", len(annonces))
 
 for annonce in annonces[:10]:
     print("--------------------")
     print("TITRE :", annonce["titre"])
-    print("LIEN :", annonce["lien"])
     print("PRIX :", annonce["prix"])
+    print("LIEN :", annonce["lien"])
