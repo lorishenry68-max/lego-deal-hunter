@@ -1,6 +1,4 @@
-
 name: LEGO DEAL HUNTER
-
 
 on:
   schedule:
@@ -12,7 +10,6 @@ on:
         required: false
         default: ""
         type: string
-
 
 permissions:
   contents: write
@@ -42,5 +39,13 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           SEARCH_TERM: ${{ inputs.recherche }}
+          GOOGLE_APPS_SCRIPT_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_URL }}
+          LEGO_WEBHOOK_SECRET: ${{ secrets.LEGO_WEBHOOK_SECRET }}
+
+      - name: Envoyer les annonces Vinted
+        run: python envoyer_vinted.py
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           GOOGLE_APPS_SCRIPT_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_URL }}
           LEGO_WEBHOOK_SECRET: ${{ secrets.LEGO_WEBHOOK_SECRET }}
