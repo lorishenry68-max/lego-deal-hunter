@@ -1,3 +1,14 @@
 {
-  "annonces": []
+  "annonces": [
+    {
+      "titre": "LEGO Speed Champions Ferrari",
+      "prix": "15.00",
+      "lien": "https://www.vinted.fr/"
+    },
+    {
+      "titre": "LEGO Speed Champions Lamborghini",
+      "prix": "20.00",
+      "lien": "https://www.vinted.fr/"
+    }
+  ]
 }
