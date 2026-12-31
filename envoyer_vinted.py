@@ -4,7 +4,12 @@ import requests
 import base64
 from urllib.parse import urlparse
 from profit import calculate_profit, check_deal
+import re
 
+def detecter_numero_set(titre):
+    numeros = re.findall(r"\b\d{4,5}(?:-\d)?\b", titre)
+    return numeros[0] if numeros else None
+    
 GH_TOKEN = os.environ["GH_TOKEN"]
 REPOSITORY = os.environ["GITHUB_REPOSITORY"]
 GOOGLE_APPS_SCRIPT_URL = os.environ["GOOGLE_APPS_SCRIPT_URL"]
