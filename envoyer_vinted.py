@@ -3,6 +3,7 @@ import json
 import requests
 import base64
 from urllib.parse import urlparse
+from profit import calculate_profit, check_deal
 
 GH_TOKEN = os.environ["GH_TOKEN"]
 REPOSITORY = os.environ["GITHUB_REPOSITORY"]
