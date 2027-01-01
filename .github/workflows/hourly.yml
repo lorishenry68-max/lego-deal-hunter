@@ -42,8 +42,8 @@ jobs:
           GOOGLE_APPS_SCRIPT_URL: ${{ secrets.GOOGLE_APPS_SCRIPT_URL }}
           LEGO_WEBHOOK_SECRET: ${{ secrets.LEGO_WEBHOOK_SECRET }}
 
-      - name: Envoyer les annonces Vinted
-        run: python envoyer_vinted.py
+      - name: Recuperer et envoyer les annonces Vinted
+        run: python recuperer_vinted.py
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
