@@ -90,18 +90,18 @@ def envoyer_au_site(annonces):
 
     annonces_formatees = []
 
-    for annonce in nouvelles:
+        for annonce in nouvelles:
         titre = annonce.get("titre", "Sans titre")
-    numero_set = detecter_numero_set(titre)
+        numero_set = detecter_numero_set(titre)
 
-    annonces_formatees.append({
-    "title": titre,
-    "lien": annonce["lien"],
-    "numero_set": numero_set,
-    "price": {
-        "value": annonce.get("prix", "")
-    }
-})
+        annonces_formatees.append({
+            "title": titre,
+            "lien": annonce["lien"],
+            "numero_set": numero_set,
+            "price": {
+                "value": annonce.get("prix", "")
+            }
+        })
 
     response = requests.post(
         GOOGLE_APPS_SCRIPT_URL,
