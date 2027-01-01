@@ -90,7 +90,7 @@ def envoyer_au_site(annonces):
 
     annonces_formatees = []
 
-        for annonce in nouvelles:
+    for annonce in nouvelles:
         titre = annonce.get("titre", "Sans titre")
         numero_set = detecter_numero_set(titre)
 
